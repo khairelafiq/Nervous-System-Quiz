@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>What Type of Nervous System Responder Are You?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  margin: 0;
+  padding: 20px;
+}
+#ns-quiz {
+  background: #fff;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+#ns-quiz h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.question {
+  margin-bottom: 18px;
+}
+.question h4 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+.options label {
+  display: block;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+#submit-btn {
+  background: #222;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+#submit-btn:hover {
+  background: #444;
+}
+#quiz-result {
+  padding: 15px;
+  border-top: 1px solid #ccc;
+}
+@media (max-width: 600px) {
+  #ns-quiz {
+    padding: 15px;
+  }
+  #submit-btn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="ns-quiz">
+  <h2>What Type of Nervous System Responder Are You?</h2>
+  <form id="quiz-form">
+    <div id="quiz-questions"></div>
+    <button type="submit" id="submit-btn">See My Result</button>
+  </form>
+
+  <div id="quiz-result" style="display:none;">
+    <h3>Your Nervous System Responder Type:</h3>
+    <div id="result-type" style="font-size:1.2em; margin-bottom:10px;"></div>
+    <p id="result-description"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const questions = [
+    {q: "When life gets overwhelming, your first instinct is…", a:[
+      {text:"Shut down and avoid everything", type:"freeze"},
+      {text:"Panic-plan or keep moving", type:"flight"},
+      {text:"Keep everyone happy so no one gets upset", type:"fawn"},
+      {text:"Get defensive or snappy", type:"fight"}
+    ]},
+    {q: "How do you usually feel after a long, stressful day?", a:[
+      {text:"Completely drained, like I can’t move", type:"freeze"},
+      {text:"Wired and restless", type:"flight"},
+      {text:"Tense but trying to stay agreeable", type:"fawn"},
+      {text:"Irritable and ready to argue", type:"fight"}
+    ]},
+    {q: "In a heated argument, you’re more likely to…", a:[
+      {text:"Go quiet and disappear mentally", type:"freeze"},
+      {text:"Leave the room or walk away quickly", type:"flight"},
+      {text:"Try to smooth things over, even if you’re hurt", type:"fawn"},
+      {text:"Stand your ground and push back hard", type:"fight"}
+    ]},
+    {q: "Your body often feels…", a:[
+      {text:"Heavy and sluggish", type:"freeze"},
+      {text:"Fidgety or jumpy", type:"flight"},
+      {text:"Tight shoulders and jaw", type:"fawn"},
+      {text:"Hot, tense muscles", type:"fight"}
+    ]},
+    {q: "When faced with an unfamiliar situation, you…", a:[
+      {text:"Freeze and hope someone else takes over", type:"freeze"},
+      {text:"Start scanning for an exit", type:"flight"},
+      {text:"Look for how to please or fit in", type:"fawn"},
+      {text:"Assert yourself strongly", type:"fight"}
+    ]},
+    {q: "Your ideal ‘calm down’ activity is…", a:[
+      {text:"Lying in bed scrolling endlessly", type:"freeze"},
+      {text:"Pacing or going for a run", type:"flight"},
+      {text:"Checking in on loved ones", type:"fawn"},
+      {text:"Hitting the gym or doing a strong workout", type:"fight"}
+    ]},
+    {q: "When under pressure, your thinking feels…", a:[
+      {text:"Foggy and blank", type:"freeze"},
+      {text:"Scattered with racing thoughts", type:"flight"},
+      {text:"Focused on others’ reactions", type:"fawn"},
+      {text:"Sharp but a bit aggressive", type:"fight"}
+    ]},
+    {q: "Friends describe you as…", a:[
+      {text:"Quiet and introspective", type:"freeze"},
+      {text:"Always on the go", type:"flight"},
+      {text:"Supportive and agreeable", type:"fawn"},
+      {text:"Direct and bold", type:"fight"}
+    ]},
+    {q: "When you wake up on a day off, you…", a:[
+      {text:"Stay in bed as long as possible", type:"freeze"},
+      {text:"Plan activities to stay busy", type:"flight"},
+      {text:"Check if anyone needs anything", type:"fawn"},
+      {text:"Get moving and tackle chores fast", type:"fight"}
+    ]},
+    {q: "Biggest stress habit?", a:[
+      {text:"Procrastinating until the last minute", type:"freeze"},
+      {text:"Over-scheduling yourself", type:"flight"},
+      {text:"Saying yes to everything", type:"fawn"},
+      {text:"Snapping at small things", type:"fight"}
+    ]},
+    {q: "In a group project, you’re likely to…", a:[
+      {text:"Let others lead", type:"freeze"},
+      {text:"Take control of tasks", type:"flight"},
+      {text:"Mediate between people", type:"fawn"},
+      {text:"Debate ideas strongly", type:"fight"}
+    ]},
+    {q: "When startled, you…", a:[
+      {text:"Freeze up completely", type:"freeze"},
+      {text:"Jump and move away fast", type:"flight"},
+      {text:"Smile or laugh it off", type:"fawn"},
+      {text:"Get irritated instantly", type:"fight"}
+    ]},
+    {q: "Your energy levels most days are…", a:[
+      {text:"Low and flat", type:"freeze"},
+      {text:"High but anxious", type:"flight"},
+      {text:"Up and down depending on others", type:"fawn"},
+      {text:"High but with tension", type:"fight"}
+    ]},
+    {q: "When something scary happens, you…", a:[
+      {text:"Freeze in place", type:"freeze"},
+      {text:"Run or act fast", type:"flight"},
+      {text:"Check how others are reacting", type:"fawn"},
+      {text:"Confront it immediately", type:"fight"}
+    ]},
+    {q: "If you could change one thing about stress, it would be…", a:[
+      {text:"Not feeling so drained", type:"freeze"},
+      {text:"Not feeling so on edge", type:"flight"},
+      {text:"Not caring so much what others think", type:"fawn"},
+      {text:"Not getting so angry", type:"fight"}
+    ]}
+  ];
+
+  const resultsInfo = {
+    freeze: {
+      title: "🧊 The Freeze Responder",
+      desc: "State: Dorsal vagal (shutdown). You often feel exhausted, numb, or avoidant. Your hidden driver is overwhelm. What you need: gentle activation, movement with breath."
+    },
+    flight: {
+      title: "🐇 The Flight Responder",
+      desc: "State: Sympathetic (mobilised). You tend to feel anxious, hypervigilant, unable to sit still. Your hidden driver is control. What you need: grounding, slow movement, and safety signals."
+    },
+    fawn: {
+      title: "🛡️ The Fawn Responder",
+      desc: "State: Blended. You often people-please, feel tension, and struggle with boundaries. Your hidden driver is fear of rejection. What you need: identity-building and nervous system boundary work."
+    },
+    fight: {
+      title: "🔥 The Fight Responder",
+      desc: "State: Sympathetic (aggressive). You can feel angry, snappy, wired but tired. Your hidden driver is protection. What you need: release strategies and strength-based movement."
+    }
+  };
+
+  const shuffled = questions.sort(()=>0.5 - Math.random());
+  const quizContainer = document.getElementById("quiz-questions");
+
+  shuffled.forEach((item, index) => {
+    const qDiv = document.createElement("div");
+    qDiv.className = "question";
+    qDiv.innerHTML = `<h4>${index+1}. ${item.q}</h4>`;
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "options";
+    item.a.forEach((opt, i) => {
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="radio" name="q${index}" value="${opt.type}" required> ${opt.text}`;
+      optsDiv.appendChild(label);
+    });
+    qDiv.appendChild(optsDiv);
+    quizContainer.appendChild(qDiv);
+  });
+
+  document.getElementById("quiz-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    const formData = new FormData(this);
+    const counts = {freeze:0, flight:0, fawn:0, fight:0};
+    for (let val of formData.values()) {
+      counts[val]++;
+    }
+    const topType = Object.keys(counts).reduce((a,b)=>counts[a]>counts[b]?a:b);
+    document.getElementById("result-type").textContent = resultsInfo[topType].title;
+    document.getElementById("result-description").textContent = resultsInfo[topType].desc;
+    this.style.display = "none";
+    document.getElementById("quiz-result").style.display = "block";
+  });
+})();
+</script>
+
+</body>
+</html>
